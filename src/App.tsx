@@ -259,7 +259,12 @@ function App() {
       <Header />
 
       {/* MOBILE: Projects & Experience live inline on the home page, like a traditional portfolio */}
-      {!isLaptop && <MobileHomeSections featuredProjects={featuredProjects} />}
+      {!isLaptop && (
+        <MobileHomeSections
+          featuredProjects={featuredProjects}
+          onViewAllProjects={() => openSection('projects')}
+        />
+      )}
 
       {/* LAPTOP VIEW: SVG Polygon Interactive Hotspots */}
       {isLaptop && (

@@ -43,7 +43,12 @@ const EXPERIENCE: ExperienceEntry[] = [
   },
 ]
 
-export const ExperienceContent: React.FC = () => {
+interface ExperienceContentProps {
+  /** Smaller cards for the mobile home page — desktop modal is unaffected. */
+  compact?: boolean
+}
+
+export const ExperienceContent: React.FC<ExperienceContentProps> = ({ compact = false }) => {
   return (
     <div className="flex flex-col gap-6 text-slate-800">
       {/* Title with hand-drawn SVG double underline */}
@@ -57,39 +62,39 @@ export const ExperienceContent: React.FC = () => {
         </svg>
       </div>
 
-      <div className="flex flex-col gap-4">
+      <div className={`flex flex-col ${compact ? 'gap-3' : 'gap-4'}`}>
         {EXPERIENCE.map((entry) => (
           <div
             key={`${entry.company}-${entry.period}`}
-            className="sketchy-card sketchy-card-hover p-5 flex flex-col gap-3"
+            className={`sketchy-card sketchy-card-hover flex flex-col ${compact ? 'p-3 gap-2' : 'p-5 gap-3'}`}
           >
             <div className="flex flex-wrap justify-between items-start gap-2">
               <div>
-                <h3 className="text-lg font-bold tracking-tight text-slate-950 font-mono">
+                <h3 className={`font-bold tracking-tight text-slate-950 font-mono ${compact ? 'text-sm' : 'text-lg'}`}>
                   {entry.role}
                 </h3>
-                <p className="text-xs sm:text-sm text-teal-700 font-semibold">
+                <p className={`text-teal-700 font-semibold ${compact ? 'text-[11px]' : 'text-xs sm:text-sm'}`}>
                   {entry.company}
                 </p>
               </div>
-              <span className="text-[10px] font-bold text-slate-500 font-mono uppercase tracking-wider bg-slate-950/5 px-2.5 py-1 rounded-lg whitespace-nowrap">
+              <span className={`font-bold text-slate-500 font-mono uppercase tracking-wider bg-slate-950/5 rounded-lg whitespace-nowrap ${compact ? 'text-[9px] px-2 py-0.5' : 'text-[10px] px-2.5 py-1'}`}>
                 {entry.period}
               </span>
             </div>
 
-            <ul className="flex flex-col gap-1.5 list-disc pl-4">
+            <ul className={`flex flex-col list-disc pl-4 ${compact ? 'gap-1' : 'gap-1.5'}`}>
               {entry.bullets.map((bullet, idx) => (
-                <li key={idx} className="text-xs sm:text-sm text-slate-700 leading-relaxed font-sans font-medium">
+                <li key={idx} className={`text-slate-700 font-sans font-medium ${compact ? 'text-[11px] leading-snug' : 'text-xs sm:text-sm leading-relaxed'}`}>
                   {bullet}
                 </li>
               ))}
             </ul>
 
-            <div className="flex flex-wrap gap-2 pt-1">
-              {entry.tags.map((tag) => (
+            <div className={`flex flex-wrap gap-2 ${compact ? '' : 'pt-1'}`}>
+              {(compact ? entry.tags.slice(0, 3) : entry.tags).map((tag) => (
                 <span
                   key={tag}
-                  className="sketchy-tag sketchy-tag-hover text-[10px] text-slate-700 px-2.5 py-1 font-semibold font-mono"
+                  className={`sketchy-tag sketchy-tag-hover text-slate-700 font-semibold font-mono ${compact ? 'text-[9px] px-2 py-0.5' : 'text-[10px] px-2.5 py-1'}`}
                 >
                   #{tag.replace(/\s+/g, '')}
                 </span>

@@ -41,7 +41,7 @@ export const ProjectsContent: React.FC<ProjectsContentProps> = ({ featuredProjec
                     </span>
                   )}
                 </div>
-                
+
                 <p className="text-xs sm:text-sm text-slate-700 mt-2.5 leading-relaxed font-sans font-medium">
                   {proj.description}
                 </p>
@@ -87,5 +87,3 @@ export const ProjectsContent: React.FC<ProjectsContentProps> = ({ featuredProjec
     </div>
   )
 }
-
-
