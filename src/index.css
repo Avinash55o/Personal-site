@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@utility bg-custom-responsive {
+  background-image: url('/back_2.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+
+  @media (min-width: 1024px) {
+    background-image: url('/back.png');
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleUp {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@utility animate-fade-in {
+  animation: fadeIn 0.2s ease-out forwards;
+}
+
+@utility animate-scale-up {
+  animation: scaleUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Blueprint / technical-sketch Card Styles — matches the line-art city illustration */
+@utility sketchy-card {
+  position: relative;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  border-radius: 3px;
+  background:
+    linear-gradient(rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.55)) top left / 10px 1.5px no-repeat,
+    linear-gradient(rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.55)) top left / 1.5px 10px no-repeat,
+    linear-gradient(rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.55)) top right / 10px 1.5px no-repeat,
+    linear-gradient(rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.55)) top right / 1.5px 10px no-repeat,
+    linear-gradient(rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.55)) bottom left / 10px 1.5px no-repeat,
+    linear-gradient(rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.55)) bottom left / 1.5px 10px no-repeat,
+    linear-gradient(rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.55)) bottom right / 10px 1.5px no-repeat,
+    linear-gradient(rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.55)) bottom right / 1.5px 10px no-repeat,
+    linear-gradient(180deg, rgba(255, 253, 246, 0.92) 0%, rgba(250, 245, 231, 0.92) 100%);
+  box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+@utility sketchy-card-hover {
+  &:hover {
+    transform: translateY(-2px);
+    border-color: rgba(13, 148, 136, 0.4);
+    box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.18);
+  }
+}
+
+/* Technical annotation tag pills */
+@utility sketchy-tag {
+  border: 1px solid rgba(15, 23, 42, 0.22);
+  border-radius: 2px;
+  background: rgba(15, 23, 42, 0.03);
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+@utility sketchy-tag-hover {
+  &:hover {
+    border-color: #0d9488;
+    color: #0d9488;
+    background-color: rgba(13, 148, 136, 0.06);
+  }
+}
+
+/* Modal shell — larger corner brackets, echoes the line-art blueprint style */
+@utility blueprint-panel {
+  position: relative;
+  border: 1px solid rgba(15, 23, 42, 0.16);
+  border-radius: 2px;
+  background:
+    linear-gradient(rgba(15, 23, 42, 0.65), rgba(15, 23, 42, 0.65)) top left / 22px 2px no-repeat,
+    linear-gradient(rgba(15, 23, 42, 0.65), rgba(15, 23, 42, 0.65)) top left / 2px 22px no-repeat,
+    linear-gradient(rgba(15, 23, 42, 0.65), rgba(15, 23, 42, 0.65)) top right / 22px 2px no-repeat,
+    linear-gradient(rgba(15, 23, 42, 0.65), rgba(15, 23, 42, 0.65)) top right / 2px 22px no-repeat,
+    linear-gradient(rgba(15, 23, 42, 0.65), rgba(15, 23, 42, 0.65)) bottom left / 22px 2px no-repeat,
+    linear-gradient(rgba(15, 23, 42, 0.65), rgba(15, 23, 42, 0.65)) bottom left / 2px 22px no-repeat,
+    linear-gradient(rgba(15, 23, 42, 0.65), rgba(15, 23, 42, 0.65)) bottom right / 22px 2px no-repeat,
+    linear-gradient(rgba(15, 23, 42, 0.65), rgba(15, 23, 42, 0.65)) bottom right / 2px 22px no-repeat,
+    linear-gradient(180deg, rgba(255, 253, 246, 0.97) 0%, rgba(250, 245, 231, 0.97) 100%);
+  box-shadow: 0 20px 60px -15px rgba(15, 23, 42, 0.35);
+}
+
+@utility blueprint-close {
+  border: 1px solid rgba(15, 23, 42, 0.25);
+  border-radius: 2px;
+  background: rgba(255, 253, 246, 0.6);
+  transition: border-color 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    border-color: #0d9488;
+  }
+}
+
+/* Hide scrollbar utility */
+@utility no-scrollbar {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+  &::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+  }
+}
